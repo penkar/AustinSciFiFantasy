@@ -1,4 +1,5 @@
 import { booksList } from '../assets/books';
+import { CollapsibleHeading } from './collapsibleHeading';
 
 type SortKeyType = 'author' | 'date' | 'title';
 const sortKeys: SortKeyType[] = ['date', 'title', 'author'];
@@ -28,6 +29,9 @@ const sortBooks = (
 export const AddBooks = () => {
   const booksContainer = document.createElement('div');
   booksContainer.classList.add('books-container');
+  booksContainer.appendChild(
+    CollapsibleHeading(booksContainer, "Books We've Read"),
+  );
 
   const sortBar = document.createElement('div');
   sortBar.classList.add('sort-buttons');

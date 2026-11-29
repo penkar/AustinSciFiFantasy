@@ -179,8 +179,108 @@ header h1 {
   white-space: nowrap;
 }
 
-.book-item.hidden {
+.book-item.hidden,
+.suggested-item.hidden {
   display: none;
+}
+
+.section-heading {
+  margin: 0;
+}
+
+.section-heading button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-heading button:hover {
+  color: var(--coral);
+}
+
+.section-chevron {
+  font-size: 1.2rem;
+  transition: transform 160ms ease;
+}
+
+.books-container.collapsed .section-chevron {
+  transform: rotate(-90deg);
+}
+
+.books-container.collapsed > :not(.section-heading) {
+  display: none;
+}
+
+.books-container:not(.collapsed) > .section-heading {
+  border-bottom: 1px solid var(--line);
+}
+
+.suggested-item {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1.4fr) minmax(10rem, 1fr) 8rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.5rem;
+  transition: background-color 160ms ease;
+}
+
+.suggested-item:hover {
+  background: #f8f2e9;
+}
+
+.suggested-item + .suggested-item {
+  border-top: 1px solid var(--line);
+}
+
+.suggested-date,
+.suggested-author,
+.suggested-suggestor {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.suggested-date {
+  white-space: nowrap;
+}
+
+.suggested-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+}
+
+.suggested-title a {
+  color: var(--ink);
+  text-decoration-color: rgba(199, 109, 75, 0.45);
+  text-underline-offset: 0.2rem;
+}
+
+.suggested-title a:hover {
+  color: var(--coral);
+}
+
+.suggested-badge {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--pine);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.suggested-suggestor {
+  text-align: right;
 }
 
 #social {
@@ -254,6 +354,33 @@ header h1 {
   .book-date {
     grid-column: 3;
     grid-row: 1 / 3;
+  }
+
+  .suggested-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    padding: 1rem;
+  }
+
+  .suggested-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .suggested-author {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .suggested-date {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .suggested-suggestor {
+    grid-column: 2;
+    grid-row: 2;
   }
 
   #social {
