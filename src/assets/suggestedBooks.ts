@@ -113,7 +113,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'Calahan Chronicles',
         author: 'Spider Robinson',
-        suggestor: 'Connor',
+        suggestor: 'Conor',
         goodreads:
           'https://www.goodreads.com/book/show/34270.The_Callahan_Chronicals',
         selected: true,
@@ -208,7 +208,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'Hemlock & Silver',
         author: 'T. Kingfisher',
-        suggestor: 'Julian?',
+        suggestor: 'Julian',
         goodreads:
           'https://www.goodreads.com/book/show/217388302-hemlock-silver',
         selected: true,
@@ -244,7 +244,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'Hemlock & Silver',
         author: 'T. Kingfisher',
-        suggestor: 'Julian?',
+        suggestor: 'Julian',
         goodreads:
           'https://www.goodreads.com/book/show/217388302-hemlock-silver',
       },
@@ -372,7 +372,8 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
         title: 'Murderbot (First 3 novellas)',
         author: 'Martha Wells',
         suggestor: 'Noah',
-        goodreads: '',
+        goodreads:
+          'https://www.goodreads.com/book/show/53427947-the-murderbot-diaries-1-4',
       },
       {
         title: 'Doomsday Book',
@@ -456,8 +457,9 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'Murderbot',
         author: 'Martha Wells',
-        suggestor: '',
-        goodreads: '',
+        suggestor: 'Noah',
+        goodreads:
+          'https://www.goodreads.com/book/show/53427947-the-murderbot-diaries-1-4',
       },
     ],
   },
@@ -957,7 +959,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'The Family Plot',
         author: 'Cherie Priest',
-        suggestor: 'Elizabeth',
+        suggestor: 'Liz',
         goodreads:
           'https://www.goodreads.com/book/show/25543181-the-family-plot',
       },
@@ -1056,7 +1058,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       },
       {
         title: 'Long Way to a Small Angry Planet',
-        author: '',
+        author: 'Becky Chambers',
         suggestor: 'Amanda',
         goodreads:
           'https://www.goodreads.com/book/show/22733729-the-long-way-to-a-small-angry-planet',
@@ -1070,7 +1072,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       {
         title: 'Ship of Magic',
         author: 'Robin Hobb',
-        suggestor: 'Vaseline',
+        suggestor: 'Vasilina',
         goodreads: 'https://www.goodreads.com/book/show/45100.Ship_of_Magic',
       },
       {
