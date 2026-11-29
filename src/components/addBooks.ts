@@ -54,7 +54,7 @@ export const AddBooks = () => {
   booksContainer.appendChild(sortBar);
 
   booksList.forEach(
-    ({ title, firstName, lastName, middleName, date, number }) => {
+    ({ title, goodreads, firstName, lastName, middleName, date, number }) => {
       const bookElement = document.createElement('div');
       bookElement.classList.add('book-item');
       bookElement.setAttribute(
@@ -69,7 +69,12 @@ export const AddBooks = () => {
 
       const titleEle = document.createElement('div');
       titleEle.classList.add('book-title');
-      titleEle.textContent = `${title}`;
+      const titleLink = document.createElement('a');
+      titleLink.href = goodreads;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = title;
+      titleEle.appendChild(titleLink);
       bookElement.appendChild(titleEle);
 
       const authorEle = document.createElement('div');

@@ -258,12 +258,14 @@ header h1 {
   font-size: 1.1rem;
 }
 
+.book-title a,
 .suggested-title a {
   color: var(--ink);
   text-decoration-color: rgba(199, 109, 75, 0.45);
   text-underline-offset: 0.2rem;
 }
 
+.book-title a:hover,
 .suggested-title a:hover {
   color: var(--coral);
 }
