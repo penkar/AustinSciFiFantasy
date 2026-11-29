@@ -11,8 +11,10 @@ const sortBooks = (
   const items = Array.from(
     container.querySelectorAll<HTMLElement>('.book-item'),
   );
+  // Book numbers are assigned chronologically, so sort "date" by number.
+  const selector = key === 'date' ? '.book-number' : `.book-${key}`;
   const valueOf = (el: HTMLElement) =>
-    el.querySelector(`.book-${key}`)?.textContent ?? '';
+    el.querySelector(selector)?.textContent ?? '';
   items.sort((a, b) => {
     const result =
       key === 'date'
@@ -57,7 +59,7 @@ export const AddBooks = () => {
       );
 
       const numberEle = document.createElement('div');
-      numberEle.classList.add('book-date');
+      numberEle.classList.add('book-number');
       numberEle.textContent = `${number}`;
       bookElement.appendChild(numberEle);
 
@@ -69,11 +71,11 @@ export const AddBooks = () => {
       const authorEle = document.createElement('div');
       authorEle.classList.add('book-author');
 
-      authorEle.textContent = `${lastName}, ${firstName} ${middleName ? middleName + ' ' : ''}`;
+      authorEle.textContent = `${lastName}, ${firstName}${middleName ? ' ' + middleName : ''}`;
       bookElement.appendChild(authorEle);
 
       const dateEle = document.createElement('div');
-      dateEle.classList.add('book-meetup-date');
+      dateEle.classList.add('book-date');
       dateEle.textContent = `${date}`;
       bookElement.appendChild(dateEle);
       booksContainer.appendChild(bookElement);
