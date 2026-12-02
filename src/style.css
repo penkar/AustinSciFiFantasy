@@ -1,15 +1,49 @@
 :root {
-  color: #24211d;
-  background: #f3efe7;
-  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
-  font-synthesis: none;
-  line-height: 1.5;
   --ink: #24211d;
   --muted: #71695f;
+  --placeholder: #948b7f;
   --paper: #fffdf8;
   --line: #e5ddd0;
   --pine: #173c36;
   --coral: #c76d4b;
+  --bg: #f3efe7;
+  --bg-deep: #ebe5d9;
+  --row-hover: #f8f2e9;
+  --shadow: rgba(36, 33, 29, 0.1);
+  --coral-glow: rgba(199, 109, 75, 0.12);
+  --coral-ring: rgba(199, 109, 75, 0.2);
+  --coral-underline: rgba(199, 109, 75, 0.45);
+  --paper-ring: rgba(255, 253, 248, 0.2);
+  --paper-halo-inner: rgba(255, 253, 248, 0.04);
+  --paper-halo-outer: rgba(255, 253, 248, 0.03);
+  --on-pine: #fffdf8;
+
+  color-scheme: light;
+
+  &[data-theme='dark'] {
+    --ink: #ece6dc;
+    --muted: #a69d90;
+    --placeholder: #7d7468;
+    --paper: #23201c;
+    --line: #3a352e;
+    --pine: #1b453e;
+    --coral: #e08a68;
+    --bg: #171512;
+    --bg-deep: #100f0d;
+    --row-hover: #2c2823;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --coral-glow: rgba(224, 138, 104, 0.1);
+    --coral-ring: rgba(224, 138, 104, 0.3);
+    --coral-underline: rgba(224, 138, 104, 0.5);
+
+    color-scheme: dark;
+  }
+
+  color: var(--ink);
+  background: var(--bg);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
 }
 
 * {
@@ -23,18 +57,43 @@ body {
   background:
     radial-gradient(
       circle at 8% 12%,
-      rgba(199, 109, 75, 0.12),
+      var(--coral-glow),
       transparent 25rem
     ),
-    linear-gradient(135deg, #f3efe7 0%, #ebe5d9 100%);
+    linear-gradient(135deg, var(--bg) 0%, var(--bg-deep) 100%);
 }
 
 header {
   position: relative;
   overflow: hidden;
   padding: clamp(4rem, 11vw, 8rem) max(1.5rem, calc((100% - 1120px) / 2));
-  color: #fffdf8;
+  color: var(--on-pine);
   background: var(--pine);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: max(1.5rem, calc((100% - 1120px) / 2));
+  z-index: 1;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--paper-ring);
+  border-radius: 999px;
+  color: var(--on-pine);
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--paper-halo-inner);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
 }
 
 header::after {
@@ -43,11 +102,11 @@ header::after {
   bottom: -8rem;
   width: 24rem;
   height: 24rem;
-  border: 1px solid rgba(255, 253, 248, 0.2);
+  border: 1px solid var(--paper-ring);
   border-radius: 50%;
   box-shadow:
-    0 0 0 2rem rgba(255, 253, 248, 0.04),
-    0 0 0 5rem rgba(255, 253, 248, 0.03);
+    0 0 0 2rem var(--paper-halo-inner),
+    0 0 0 5rem var(--paper-halo-outer);
   content: '';
 }
 
@@ -72,8 +131,9 @@ header h1 {
 }
 
 .search-container {
-  position: relative;
-  z-index: 2;
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
   margin-top: -2rem;
   padding: 0;
 }
@@ -86,7 +146,7 @@ header h1 {
   outline: none;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 12px 30px rgba(36, 33, 29, 0.1);
+  box-shadow: 0 12px 30px var(--shadow);
   font: inherit;
   font-size: 1.05rem;
   transition:
@@ -95,14 +155,14 @@ header h1 {
 }
 
 .search-container input::placeholder {
-  color: #948b7f;
+  color: var(--placeholder);
 }
 
 .search-container input:focus {
   border-color: var(--coral);
   box-shadow:
-    0 12px 30px rgba(36, 33, 29, 0.1),
-    0 0 0 3px rgba(199, 109, 75, 0.2);
+    0 12px 30px var(--shadow),
+    0 0 0 3px var(--coral-ring);
 }
 
 .books-container {
@@ -149,7 +209,7 @@ header h1 {
 }
 
 .book-item:hover {
-  background: #f8f2e9;
+  background: var(--row-hover);
   transform: translateX(4px);
 }
 
@@ -235,7 +295,7 @@ header h1 {
 }
 
 .suggested-item:hover {
-  background: #f8f2e9;
+  background: var(--row-hover);
 }
 
 .suggested-item + .suggested-item {
@@ -261,7 +321,7 @@ header h1 {
 .book-title a,
 .suggested-title a {
   color: var(--ink);
-  text-decoration-color: rgba(199, 109, 75, 0.45);
+  text-decoration-color: var(--coral-underline);
   text-underline-offset: 0.2rem;
 }
 
@@ -274,7 +334,7 @@ header h1 {
   margin-left: 0.6rem;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  color: var(--paper);
+  color: var(--on-pine);
   background: var(--pine);
   font-family: 'Avenir Next', 'Segoe UI', sans-serif;
   font-size: 0.7rem;
@@ -316,7 +376,7 @@ header h1 {
   color: var(--pine);
   font-size: 0.9rem;
   font-weight: 700;
-  text-decoration-color: rgba(199, 109, 75, 0.45);
+  text-decoration-color: var(--coral-underline);
   text-underline-offset: 0.25rem;
 }
 
