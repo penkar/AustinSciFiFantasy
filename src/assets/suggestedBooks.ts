@@ -81,7 +81,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
         title: 'Going Postal',
         author: 'Terry Pratchett',
         suggestor: 'Conor',
-        goodreads: 'https://www.goodreads.com/author/show/1654.Terry_Pratchett',
+        goodreads: 'https://www.goodreads.com/book/show/64222.Going_Postal',
       },
     ],
   },
@@ -111,7 +111,7 @@ export const SuggestedBooks: SuggestedBooksByDate[] = [
       },
 
       {
-        title: 'Calahan Chronicles',
+        title: 'Callahan Chronicles',
         author: 'Spider Robinson',
         suggestor: 'Conor',
         goodreads:
