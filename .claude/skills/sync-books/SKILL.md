@@ -6,7 +6,7 @@ description: Sync the book club data files. Adds missing or wrong Goodreads link
 # Sync books
 
 Two data files:
-- `src/assets/books.ts`: `booksList`, oldest first. Each entry has `number`, `title`, `goodreads`, `firstName`, `lastName`, and optionally `middleName`.
+- `src/assets/books.ts`: `booksList`, **newest first**. Each entry has `number`, `title`, `goodreads`, `firstName`, `lastName`, and optionally `middleName`.
 - `src/assets/suggestedBooks.ts`: `SuggestedBooks`, **newest group first**. Each group has `date`, `index`, and `books[]`. Each book has `title`, `author`, `goodreads`, `suggestor`, and optionally `selected`.
 
 How the files line up: the suggestion group with `index: N` produces the book with `number: N+1` (for example, group 204 → book 205).
@@ -26,7 +26,7 @@ How the files line up: the suggestion group with `index: N` produces the book wi
 
 ## Step 2: Mark the selected suggestion (most recent group only)
 
-1. The newest book is the **last** entry in `booksList`.
+1. The newest book is the **first** entry in `booksList`.
 2. The most recent suggestion group is the **first** entry in `SuggestedBooks`.
 3. If any book in that group already has `selected: true`, make no change.
 4. Otherwise, fuzzy-match the newest book against each book in the group:
